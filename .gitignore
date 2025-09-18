@@ -1,0 +1,23 @@
+# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about .gitignore patterns
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.env
+.env
+venv/
+ENV/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+*.bak
+*.swp
+node_modules/
+staticfiles/
+media/
