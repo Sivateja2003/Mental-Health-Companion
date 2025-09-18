@@ -1,0 +1,23 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<h2>Your Journal History</h2>
+
+{% if entries %}
+  <ul>
+    {% for entry in entries %}
+      <li style="margin-bottom: 20px;">
+        <strong>{{ entry.created_at|date:"D, M d, Y H:i" }}</strong><br>
+        <p>{{ entry.content|truncatechars:100 }}</p>
+        <p><strong>Sentiment:</strong> {{ entry.sentiment_score }}</p>
+        <p><strong>Feedback:</strong> {{ entry.feedback }}</p>
+        <a href="{% url 'edit_entry' entry.id %}">✏️ Edit</a> |
+        <a href="{% url 'delete_entry' entry.id %}">🗑️ Delete</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No journal entries found.</p>
+{% endif %}
+
+<a href="{% url 'journal_entry' %}">➕ Add New Entry</a>
+{% endblock %}

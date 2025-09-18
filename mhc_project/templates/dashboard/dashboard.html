@@ -1,0 +1,197 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+
+{% load custom_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mental Health Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #f4f8fb;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+    }
+    .sidebar {
+      width: 250px;
+      background: #1e88e5;
+      color: #fff;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar h2 {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #1565c0;
+    }
+    .main {
+      flex: 1;
+      padding: 2rem;
+    }
+    .header {
+      background: #e3f2fd;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* Mood Tracker Area (Standalone) */
+    .mood-tracker {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .mood-tracker h3 {
+      color: #1e88e5;
+      margin-bottom: 1rem;
+    }
+    .mood-options span {
+      font-size: 2.5rem;
+      margin: 0 0.7rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .mood-options span:hover {
+      transform: scale(1.2);
+    }
+    .response-message {
+      margin-top: 1rem;
+      font-weight: 500;
+      color: #444;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem; /* Existing margin */
+      margin-top: 1rem; /* Added space between cards */
+    }
+    .card h3 {
+      margin-bottom: 1rem;
+      color: #1e88e5;
+    }
+    canvas {
+      width: 100%;
+      height: 200px;
+    }
+  </style>
+</head>
+<body></body>
+
+  <main class="main">
+    <div class="header">
+      Welcome back, {{ user.username }}! 🌞 Take a deep breath—you’re doing amazing.
+    </div>
+
+    <!-- Mood Tracker (Card Section) -->
+    <div class="card mood-tracker">
+      <h3>How are you feeling today?</h3>
+      <form method="POST" action="{% url 'log_mood' %}">
+        {% csrf_token %}
+        <div class="mood-options">
+          {% for mood, emoji in mood_emojis.items %}
+            <button type="submit" name="mood" value="{{ mood }}">{{ emoji }}</button>
+          {% endfor %}
+        </div>
+      </form>
+      {% if mood_message %}
+        <p class="response-message">{{ mood_message }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Mood History Chart (Card Section) -->
+    <div class="card">
+      <h3>Mood History</h3>
+      <canvas id="moodChart"></canvas>
+    </div>
+
+    <!-- Streak (Card Section) -->
+    <div class="card">
+      <h3>Your Streak</h3>
+      <p><span class="text-orange-500 text-2xl">🔥</span> {{ streak_days }}-day streak</p>
+    </div>
+
+    <!-- Recent Activities (Card Section) -->
+    <div class="card">
+      <h3>Recent Activities</h3>
+      <ul>
+        {% for activity in recent_activities %}
+          <li>
+            {% if activity|classname == "MoodEntry" %}
+              Mood: <strong>{{ activity.get_mood_display }}</strong> - {{ activity.timestamp|date:"M d, Y H:i" }}
+            {% elif activity|classname == "JournalEntry" %}
+              Journal entry - <em>{{ activity.created_at|date:"M d, Y H:i" }}</em>
+            {% else %}
+              Other activity - {{ activity.timestamp|date:"M d, Y H:i" }}
+            {% endif %}
+          </li>
+        {% empty %}
+          <li>No recent activities yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    // Fetch and display mood history
+    fetch('/dashboard/mood-history/')
+      .then(response => response.json())
+      .then(data => {
+        const ctx = document.getElementById('moodChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: data.labels,
+            datasets: [{
+              label: 'Mood History',
+              data: data.values,
+              borderColor: '#3B82F6',
+              fill: false,
+              tension: 0.1
+            }]
+          },
+          options: {
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      });
+  </script>
+</body>
+</html>
+
+{% endblock %}

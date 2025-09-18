@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SereneMind - Mental Health Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="static/css/landing.css">
+</head>
+<body class="bg-blue-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-6 py-4 bg-white shadow-sm">
+    <div class="text-xl font-bold text-blue-600 flex items-center gap-2">
+      <span class="rounded-full bg-blue-600 text-white px-2 py-1 text-sm">SM</span>
+      SereneMind
+    </div>
+    <nav class="flex gap-6 text-sm">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it Works</a>
+    </nav>
+    <div class="flex gap-4 text-sm">
+      <a href="{% url 'login' %}" class="text-gray-600 mt-2">Log in</a>
+      <a href="{% url 'register' %}" class="bg-blue-600 text-white px-4 py-2 rounded">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="text-center py-16 bg-blue-100">
+    <h1 class="text-4xl font-bold mb-4">Your Personal Mental <br />Health Companion</h1>
+    <p class="max-w-xl mx-auto mb-6 text-gray-600">
+      Nurture your mind with personalized support, guided exercises, and helpful resources to improve your mental wellbeing every day.
+    </p>
+    <div class="flex justify-center gap-4">
+      <a href="{% url 'register' %}" class="bg-blue-600 text-white px-6 py-2 rounded">Get Started Free</a>
+      <a href="#features" class="bg-white border px-6 py-2 rounded">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Hero Image -->
+  <section class="px-6 py-10 flex justify-center">
+    <img src="static/images/a_girl_meditating.png" class="rounded-lg shadow-lg w-full max-w-4xl"/>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="text-center px-6 py-12">
+    <h2 class="text-2xl font-bold mb-6">Features to Support Your Journey</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">AI Conversational Companion</h3>
+        <p>Chat with our empathetic AI companion anytime you need support or just someone to listen.</p>
+      </div>
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">Guided Breathing & Mindfulness</h3>
+        <p>Guided exercises designed to reduce stress and increase mindfulness.</p>
+      </div>
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">Journaling</h3>
+        <p>Document your thoughts, feelings, and progress with easy-to-use journaling tools.</p>
+      </div>
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">Progress Tracking</h3>
+        <p>Track your journey with analytics and streak tracking.</p>
+      </div>
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">Therapist & Resource Links</h3>
+        <p>Access curated professional resources and connect with therapists when needed.</p>
+      </div>
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">Crisis Detection & Response</h3>
+        <p>Support during difficult moments with our detection and response system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="bg-blue-100 py-12 text-center">
+    <h2 class="text-2xl font-bold mb-6">How SereneMind Works</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">1. Create Your Account</h3>
+        <p>Sign up and complete a brief assessment to help us understand your goals.</p>
+      </div>
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">2. Get Personalized Support</h3>
+        <p>Receive tailored recommendations specific to your journey.</p>
+      </div>
+      <div class="p-6 bg-white rounded shadow text-left">
+        <h3 class="font-semibold mb-2">3. Track Your Progress</h3>
+        <p>Monitor improvements and adjust your approach over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-blue-700 text-white py-12 text-center">
+    <h2 class="text-2xl font-bold mb-4">Begin Your Mental Wellbeing Journey Today</h2>
+    <p class="mb-6">Join thousands of users taking control of their mental health with MindBloom.</p>
+    <a href="{% url 'register' %}" class="bg-white text-blue-700 px-6 py-2 rounded">Get Started Free</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white py-8 text-sm text-gray-600 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <div class="text-lg font-bold text-blue-600 mb-2">SereneMind</div>
+        <p>Your companion for mental wellbeing and mindful living.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Features</h4>
+        <ul>
+          <li>AI Companion</li>
+          <li>Mindfulness</li>
+          <li>Journaling</li>
+          <li>Resources</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Company</h4>
+        <ul>
+          <li>About Us</li>
+          <li>Contact</li>
+          <li>Careers</li>
+          <li>Blog</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Legal</h4>
+        <ul>
+          <li>Privacy Policy</li>
+          <li>Terms of Service</li>
+          <li>Accessibility</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-xs text-gray-400">© 2025 SereneMind. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

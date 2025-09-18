@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SereneMind Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-screen flex">
+
+  <!-- Left Panel -->
+  <div class="w-1/2 bg-blue-600 text-white flex flex-col justify-center items-center px-12">
+    <div class="text-4xl font-bold mb-4">Transform your mental wellbeing journey</div>
+    <p class="text-lg opacity-90">
+      SereneMind provides personalized support, guided exercises, and helpful resources to nurture your mental health every day.
+    </p>
+  </div>
+
+  <!-- Right Panel (Signup Form) -->
+  <div class="w-1/2 bg-blue-50 flex justify-center items-center">
+    <div class="w-full max-w-md p-8 bg-white rounded-lg shadow-md">
+      <div class="flex flex-col items-center mb-6">
+        <div class="bg-blue-500 text-white rounded-full h-12 w-12 flex items-center justify-center text-lg font-bold">SM</div>
+        <h2 class="mt-4 text-2xl font-semibold text-gray-800">Create your account</h2>
+        <p class="text-gray-500">Join SereneMind to start your mental wellbeing journey</p>
+      </div>
+        {% if messages %}
+        <div class="mb-4">
+        {% for message in messages %}
+          <div class="text-sm text-red-600">{{ message }}</div>
+        {% endfor %}
+        </div>
+        {% endif %}
+      <form method="POST">
+        {% csrf_token %}
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm">Username</label>
+          <input type="text" name="username" placeholder="johndoe@123" autocomplete="username" aria-label="Username" required class="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm">Email</label>
+          <input type="email" name="email" placeholder="johndoe@example.com" autocomplete="email" aria-label="Email" required class="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm">Password</label>
+          <input type="password" name="password" placeholder="********" autocomplete="new-password" aria-label="Password" minlength="8" required class="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <p class="text-xs text-gray-500 mt-1">Password must be at least 8 characters and include a number</p>
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm">Confirm password</label>
+          <input type="password" name="confirm_password" placeholder="********" autocomplete="new-password" aria-label="Confirm Password" minlength="8" required class="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition" onclick="this.disabled=true; this.form.submit();">
+            Create account
+          </button>
+        <p class="text-center mt-6 text-sm">Already have an account? <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Sign in</a></p>
+      </form>    
+    </div>
+  </div>
+
+</body>
+</html>

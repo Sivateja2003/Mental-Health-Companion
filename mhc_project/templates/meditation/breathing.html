@@ -1,0 +1,36 @@
+{% extends 'dashboard_base.html' %}
+
+{% block content %}
+<div class="text-center mt-5">
+  <h2>Guided Breathing</h2>
+  <div id="circle" style="width: 150px; height: 150px; background-color: #A3D8F4; border-radius: 50%; margin: 50px auto;"></div>
+  <h3 id="prompt">Inhale...</h3>
+</div>
+
+<script>
+  let prompts = ["Inhale...", "Hold...", "Exhale...", "Hold..."];
+  let index = 0;
+  let circle = document.getElementById("circle");
+  let prompt = document.getElementById("prompt");
+
+  function breathe() {
+    prompt.innerText = prompts[index % 4];
+    if (index % 4 === 0) {
+      circle.style.transform = "scale(1.5)";
+    } else if (index % 4 === 2) {
+      circle.style.transform = "scale(0.8)";
+    }
+    index++;
+  }
+
+  setInterval(breathe, 4000);
+  breathe();
+</script>
+
+<form action="{% url 'log_session' %}" method="POST">
+  {% csrf_token %}
+  <input type="hidden" name="session_type" value="breathing">
+  <button type="submit">Mark as Completed</button>
+</form>
+
+{% endblock %}

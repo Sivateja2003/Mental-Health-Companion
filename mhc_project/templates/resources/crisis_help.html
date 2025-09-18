@@ -1,0 +1,8 @@
+<h2>Crisis Help</h2>
+{% for h in helplines %}
+  <div class="helpline">
+    <strong>{{ h.country }}</strong><br>
+    📞 {{ h.number }}<br>
+    <em>{{ h.description }}</em>
+  </div>
+{% endfor %}

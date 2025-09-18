@@ -1,0 +1,7 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<h2>Your Feedback</h2>
+<p><strong>Sentiment Score:</strong> {{ score }}</p>
+<p><strong>Feedback:</strong> {{ feedback }}</p>
+<a href="{% url 'journal_entry' %}">Write Another</a>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "dashboard_base.html" %}
+{% block content %}
+<h2>Self-Help Resources</h2>
+{% for r in resources %}
+  <div class="resource-card">
+    <h3>{{ r.title }}</h3>
+    <p>{{ r.description }}</p>
+    <a href="{{ r.link }}" target="_blank">
+      {% if r.is_video %}
+        Watch
+      {% else %}
+        Read More
+      {% endif %}
+    </a>
+    <small>Category: {{ r.get_category_display }}</small>
+  </div>
+{% endfor %}
+{% endblock %}

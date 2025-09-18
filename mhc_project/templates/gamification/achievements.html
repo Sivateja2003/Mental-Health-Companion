@@ -1,0 +1,13 @@
+{% extends "dashboard_base.html" %}
+{% block content %}
+<h2>Your Achievements</h2>
+<p>Current Streak: {{ streak.current_streak }} days</p>
+
+<ul>
+  {% for achievement in achievements %}
+    <li>
+      <strong>{{ achievement.badge.name }}</strong> - {{ achievement.badge.description }}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

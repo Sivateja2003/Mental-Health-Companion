@@ -1,0 +1,134 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Journal - Mental Health Companion</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f3f8fe;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #1e88e5;
+      color: #fff;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 24px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #1565c0;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    .container {
+      width: 50%;
+      margin: 2rem auto;
+      background: white;
+      padding: 120px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 1.5rem;
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    .save-btn {
+      background-color: #4A90E2;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    .save-btn:hover {
+      background-color: #357ABD;
+    }
+
+    .entries {
+      margin-top: 2rem;
+    }
+
+    .entry {
+      background-color: #f0f6ff;
+      padding: 1rem;
+      border-left: 5px solid #4A90E2;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+    }
+
+    .entry time {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+
+    <div class="container">
+      <h2>Write your thoughts</h2>
+      <form method="POST">
+        {% csrf_token %}
+        <textarea name="entry" rows="10" cols="60" placeholder="How are you feeling today?"></textarea><br><br>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
+{% endblock %}
